@@ -1,0 +1,5 @@
+@model IEnumerable<Category>
+@{ ViewData["Title"] = "Thể loại"; }
+<section class="container section"><div class="page-title"><span class="eyebrow">SHOP COLLECTIONS</span><h1>Thể loại sản phẩm</h1><p>Khám phá sản phẩm theo nhu cầu chăm sóc và tạo kiểu.</p></div>
+@if(User.Identity?.IsAuthenticated == true){<p><a asp-action="Create" class="btn btn-dark">+ Thêm thể loại</a></p>}
+<div class="row g-3">@foreach(var c in Model){<div class="col-md-4"><div class="category-admin"><i class="bi bi-flower1"></i><h3>@c.Name</h3><p>@c.Description</p><small>@c.Products.Count sản phẩm</small><p class="mt-3"><a asp-controller="Products" asp-action="Index" asp-route-categoryId="@c.Id">Xem sản phẩm →</a></p>@if(User.Identity?.IsAuthenticated == true){<a asp-action="Edit" asp-route-id="@c.Id">Sửa</a><span> · </span><a asp-action="Delete" asp-route-id="@c.Id" class="text-danger">Xóa</a>}</div></div>}</div></section>

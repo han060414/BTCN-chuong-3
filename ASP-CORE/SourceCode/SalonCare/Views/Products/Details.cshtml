@@ -1,0 +1,6 @@
+@model Product
+@{ ViewData["Title"] = Model.Name; }
+<section class="container section"><div class="row g-5"><div class="col-md-6"><div class="detail-photo"><img src="@Model.ImageUrl" alt="@Model.Name" onerror="this.onerror=null;this.src='/images/no-image.svg';" /></div></div><div class="col-md-6"><small class="eyebrow">@Model.Category?.Name</small><h1 class="detail-title">@Model.Name</h1><div class="detail-price">@Model.Price.ToString("N0") ₫</div><p class="detail-desc">@Model.Description</p><p class="text-success fw-semibold">@(Model.Stock > 0 ? $"Còn {Model.Stock} sản phẩm" : "Tạm hết hàng")</p>
+@if(Model.Stock > 0){<form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2 align-items-end"><input type="hidden" name="productId" value="@Model.Id" /><div><label class="form-label">Số lượng</label><input type="number" name="quantity" value="1" min="1" max="@Model.Stock" class="form-control" style="width:90px" /></div><button class="btn btn-dark btn-lg">Thêm vào giỏ</button></form>}
+@if(User.Identity?.IsAuthenticated == true){<p class="mt-4"><a asp-action="Edit" asp-route-id="@Model.Id">Chỉnh sửa</a> · <a asp-action="Delete" asp-route-id="@Model.Id" class="text-danger">Xóa</a></p>}
+<a class="text-link d-inline-block mt-4" asp-action="Index">← Quay lại sản phẩm</a></div></div></section>
