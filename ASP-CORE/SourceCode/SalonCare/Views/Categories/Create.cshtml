@@ -1,0 +1,3 @@
+@model Category
+@{ ViewData["Title"] = "Thêm thể loại"; }
+<section class="container section"><div class="form-card"><h1>Thêm thể loại</h1><form asp-action="Create" method="post"><partial name="_Form" model="Model" /><button class="btn btn-dark">Lưu</button> <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a></form></div></section>
