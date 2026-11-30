@@ -1,0 +1,6 @@
+@model IEnumerable<Genre>
+@{ ViewData["Title"] = "Thể loại phim"; }
+<section class="container section"><div class="page-title"><span class="eyebrow">MOVIE CATEGORIES</span><h1>Thể loại phim</h1><p>Khám phá phim theo từng thể loại.</p></div>
+@if (User.Identity?.IsAuthenticated == true) { <p class="text-center"><a asp-action="Create" class="btn btn-dark">+ Thêm thể loại</a></p> }
+<div class="row g-3">@foreach (var genre in Model) { <div class="col-md-4"><div class="category-admin"><i class="bi bi-film"></i><h3>@genre.Name</h3><p>@genre.Movies.Count phim</p><a asp-controller="Movies" asp-action="Index" asp-route-genreID="@genre.ID">Xem phim →</a>@if (User.Identity?.IsAuthenticated == true) { <p class="mt-3"><a asp-action="Edit" asp-route-id="@genre.ID">Sửa</a> · <a asp-action="Delete" asp-route-id="@genre.ID" class="text-danger">Xóa</a></p> }</div></div> }</div>
+@if (!Model.Any()) { <div class="empty">Chưa có thể loại phim. Đăng nhập để thêm thể loại mới.</div> }</section>

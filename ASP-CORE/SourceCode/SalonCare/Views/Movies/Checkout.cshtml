@@ -1,0 +1,12 @@
+@model ShippingDetail
+@{ ViewData["Title"] = "Checkout"; }
+<section class="container section"><div class="page-title"><span class="eyebrow">CHECKOUT</span><h1>Thông tin giao hàng</h1><p>Vui lòng điền chính xác thông tin để hoàn tất đơn hàng.</p></div>
+<div class="row justify-content-center"><div class="col-lg-8"><div class="form-card"><form asp-action="Checkout" method="post">
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Address" class="form-label"></label><textarea asp-for="Address" class="form-control" rows="3"></textarea><span asp-validation-for="Address" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Mobile" class="form-label"></label><input asp-for="Mobile" class="form-control" /><span asp-validation-for="Mobile" class="text-danger"></span></div>
+<div class="mb-4"><label asp-for="ReleaseDate" class="form-label"></label><input asp-for="ReleaseDate" type="date" class="form-control" /><span asp-validation-for="ReleaseDate" class="text-danger"></span></div>
+<button class="btn btn-dark btn-lg w-100">Hoàn thành đơn hàng</button>
+</form></div></div></div></section>

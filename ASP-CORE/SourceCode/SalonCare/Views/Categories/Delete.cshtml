@@ -1,3 +1,0 @@
-@model Category
-@{ ViewData["Title"] = "Xóa thể loại"; }
-<section class="container section"><div class="form-card"><h1>Xóa thể loại?</h1><p>@Model.Name – @Model.Products.Count sản phẩm</p>@if(Model.Products.Any()){<div class="alert alert-warning">Không thể xóa thể loại đang có sản phẩm.</div>}<form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" /><button class="btn btn-danger" disabled="@(Model.Products.Any())">Xác nhận xóa</button> <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></form></div></section>

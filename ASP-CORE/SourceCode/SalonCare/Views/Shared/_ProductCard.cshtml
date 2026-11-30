@@ -1,6 +1,0 @@
-@model Product
-<article class="product-card h-100">
-<a class="product-photo" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id"><img src="@Model.ImageUrl" alt="@Model.Name" onerror="this.onerror=null;this.src='/images/no-image.svg';" />@if(Model.IsFeatured){<span>Nổi bật</span>}</a>
-<div class="product-body"><small>@(Model.Category?.Name ?? "SalonCare")</small><h3><a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a></h3>
-<div class="d-flex justify-content-between align-items-center"><strong>@Model.Price.ToString("N0") ₫</strong>
-@if(Model.Stock > 0){<form asp-controller="Cart" asp-action="Add" method="post"><input type="hidden" name="productId" value="@Model.Id" /><button class="icon-btn" title="Thêm vào giỏ"><i class="bi bi-bag-plus"></i></button></form>}else{<small>Hết hàng</small>}</div></div></article>

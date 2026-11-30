@@ -1,0 +1,3 @@
+@model Genre
+@{ ViewData["Title"] = "Xóa thể loại"; }
+<section class="container section"><div class="form-card"><h1>Xóa thể loại?</h1><p>Bạn đang chọn <b>@Model.Name</b>.</p>@if (Model.Movies.Any()) { <div class="alert alert-warning">Không thể xóa thể loại đang có phim.</div> }<form asp-action="Delete" method="post"><input type="hidden" asp-for="ID" /><button class="btn btn-danger" disabled="@(Model.Movies.Any())">Xác nhận xóa</button> <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></form></div></section>

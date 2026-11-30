@@ -1,0 +1,3 @@
+@model Genre
+@{ ViewData["Title"] = "Sửa thể loại"; }
+<section class="container section"><div class="form-card"><h1>Chỉnh sửa thể loại</h1><form asp-action="Edit" asp-route-id="@Model.ID" method="post"><input type="hidden" asp-for="ID" /><div asp-validation-summary="ModelOnly" class="text-danger"></div><div class="mb-4"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div><button class="btn btn-dark">Lưu thay đổi</button> <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a></form></div></section>

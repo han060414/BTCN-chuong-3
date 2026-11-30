@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using SalonCare.Data;
+using MovieStore.Data;
 
 var builder = WebApplication.CreateBuilder(args);
-var cs = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Chưa cấu hình ConnectionStrings:DefaultConnection.");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Chua cau hinh ConnectionStrings:DefaultConnection.");
 
-builder.Services.AddDbContext<ApplicationDbContext>(o => o.UseSqlServer(cs));
+builder.Services.AddDbContext<ApplicationDbContext>(o => o.UseSqlServer(connectionString));
 builder.Services.AddDefaultIdentity<IdentityUser>(o =>
 {
     o.SignIn.RequireConfirmedAccount = false;
@@ -20,32 +20,16 @@ builder.Services.AddDefaultIdentity<IdentityUser>(o =>
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 builder.Services.AddDistributedMemoryCache();
-builder.Services.AddSession(o =>
-{
-    o.IdleTimeout = TimeSpan.FromMinutes(100);
-    o.Cookie.HttpOnly = true;
-    o.Cookie.IsEssential = true;
-});
-builder.Services.AddScoped<SalonCare.Services.OrderEmailService>();
+builder.Services.AddSession(o => { o.IdleTimeout = TimeSpan.FromMinutes(100); o.Cookie.HttpOnly = true; o.Cookie.IsEssential = true; });
 
 var app = builder.Build();
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Home/Error");
-    app.UseHsts();
-}
+if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Home/Error"); app.UseHsts(); }
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+app.MapControllerRoute("default", "{controller=Movies}/{action=Index}/{id?}");
 app.MapRazorPages();
-
-using (var scope = app.Services.CreateScope())
-{
-    try { await DbInitializer.InitializeAsync(scope.ServiceProvider); }
-    catch (Exception ex) { app.Logger.LogError(ex, "Không khởi tạo được dữ liệu mẫu. Hãy kiểm tra SQL Server và migration."); }
-}
 app.Run();

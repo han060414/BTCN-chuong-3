@@ -1,7 +1,0 @@
-@model ProductListViewModel
-@{ ViewData["Title"] = "Sản phẩm"; }
-<section class="container section"><div class="page-title"><span class="eyebrow">THE SALONCARE COLLECTION</span><h1>Sản phẩm chăm sóc tóc</h1><p>Chọn sản phẩm phù hợp với nhu cầu chăm sóc và tạo kiểu.</p></div>
-<form method="get" class="filter row g-2 mb-4"><div class="col-md-6"><label class="form-label">Tìm sản phẩm</label><input name="search" value="@Model.Search" class="form-control" placeholder="Tên hoặc mô tả..." /></div><div class="col-md-4"><label class="form-label">Thể loại</label><select class="form-select" name="categoryId"><option value="">Tất cả thể loại</option>@foreach(var c in Model.Categories){<option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option>}</select></div><div class="col-md-2 d-grid align-items-end"><button class="btn btn-dark">Lọc sản phẩm</button></div></form>
-@if(User.Identity?.IsAuthenticated == true){<p><a class="btn btn-outline-dark btn-sm" asp-action="Create">+ Thêm sản phẩm</a> <a class="btn btn-outline-dark btn-sm" asp-controller="Categories" asp-action="Index">Quản lý thể loại</a></p>}
-<div class="row g-4">@foreach(var p in Model.Products){<div class="col-6 col-lg-4"><partial name="_ProductCard" model="p" /></div>}</div>
-@if(!Model.Products.Any()){<p class="empty">Không tìm thấy sản phẩm phù hợp.</p>}</section>

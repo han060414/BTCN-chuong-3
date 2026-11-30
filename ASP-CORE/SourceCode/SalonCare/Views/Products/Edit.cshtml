@@ -1,3 +1,0 @@
-@model Product
-@{ ViewData["Title"] = "Chỉnh sửa sản phẩm"; }
-<section class="container section"><div class="form-card"><span class="eyebrow">PRODUCT MANAGEMENT</span><h1>Chỉnh sửa sản phẩm</h1><form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data"><input type="hidden" asp-for="Id" /><input type="hidden" asp-for="ImageUrl" /><partial name="_Form" model="Model" /><button class="btn btn-dark">Lưu thay đổi</button> <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a></form></div></section>

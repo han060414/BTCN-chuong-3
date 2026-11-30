@@ -1,0 +1,5 @@
+@model Movie
+@{ ViewData["Title"] = Model.Title; }
+<section class="container section"><div class="row g-5 align-items-center"><div class="col-md-5"><div class="detail-photo"><img src="@Model.PicturePath" alt="@Model.Title" onerror="this.onerror=null;this.src='/images/no-image.svg';" /></div></div><div class="col-md-7"><span class="eyebrow">@Model.GenreObj?.Name</span><h1 class="detail-title">@Model.Title</h1><div class="detail-price">@Model.Price.ToString("N0") ₫</div><p class="detail-desc">@Model.Summary</p><p><b>Ngày phát hành:</b> @Model.ReleaseDate.ToString("dd/MM/yyyy")</p><p><b>Xếp hạng:</b> ★ @Model.Rated.ToString("0.0") / 5</p><a class="btn btn-dark btn-lg" asp-action="AddToCart" asp-route-id="@Model.ID"><i class="bi bi-bag-plus me-2"></i>Mua phim</a>
+@if (User.Identity?.IsAuthenticated == true) { <p class="mt-4"><a asp-action="Edit" asp-route-id="@Model.ID">Chỉnh sửa</a> · <a asp-action="Delete" asp-route-id="@Model.ID" class="text-danger">Xóa phim</a></p> }
+<p class="mt-4"><a class="text-link" asp-action="Index">← Quay lại danh sách phim</a></p></div></div></section>

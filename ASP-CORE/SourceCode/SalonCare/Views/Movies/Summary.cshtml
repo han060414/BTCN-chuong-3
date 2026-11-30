@@ -1,0 +1,5 @@
+@model HoaDon
+@if (Model != null && Model.ChiTietHoaDons.Count > 0)
+{
+<a class="cart-summary" asp-controller="Movies" asp-action="Cart"><i class="bi bi-bag"></i> @Model.ChiTietHoaDons.Sum(x => x.SoLuong) phim · @Model.TongTien.ToString("N0") ₫</a>
+}

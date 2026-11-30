@@ -1,30 +1,26 @@
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using SalonCare.Models;
+using MovieStore.Models;
 
-namespace SalonCare.Data;
+namespace MovieStore.Data;
 
-public class ApplicationDbContext : IdentityDbContext<IdentityUser>
+public class ApplicationDbContext : IdentityDbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
-    public DbSet<Category> Categories => Set<Category>();
-    public DbSet<Product> Products => Set<Product>();
-    public DbSet<Order> Orders => Set<Order>();
-    public DbSet<OrderItem> OrderItems => Set<OrderItem>();
-    public DbSet<ShippingDetail> ShippingDetails => Set<ShippingDetail>();
+    public DbSet<Movie> Movies { get; set; }
+    public DbSet<Genre> Genres { get; set; }
+    public DbSet<HoaDon> HoaDons { get; set; }
+    public DbSet<ChiTietHoaDon> ChiTietHoaDons { get; set; }
+    public DbSet<ShippingDetail> ShippingDetails { get; set; }
 
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);
-        b.Entity<Product>().Property(x => x.Price).HasColumnType("decimal(18,2)");
-        b.Entity<Order>().Property(x => x.TotalAmount).HasColumnType("decimal(18,2)");
-        b.Entity<OrderItem>().Property(x => x.UnitPrice).HasColumnType("decimal(18,2)");
-        b.Entity<Product>().HasOne(x => x.Category).WithMany(x => x.Products)
-            .HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Restrict);
-        b.Entity<OrderItem>().HasOne(x => x.Product).WithMany()
-            .HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Restrict);
-        b.Entity<Order>().HasOne(x => x.ShippingDetail).WithOne(x => x.Order)
-            .HasForeignKey<ShippingDetail>(x => x.OrderId).OnDelete(DeleteBehavior.Cascade);
+        b.Entity<Movie>().Property(x => x.Price).HasColumnType("decimal(18,2)");
+        b.Entity<HoaDon>().Property(x => x.TongTien).HasColumnType("decimal(18,2)");
+        b.Entity<Movie>().HasOne(x => x.GenreObj).WithMany(x => x.Movies).HasForeignKey(x => x.GenreID).OnDelete(DeleteBehavior.Restrict);
+        b.Entity<ChiTietHoaDon>().HasOne(x => x.HoaDonObj).WithMany(x => x.ChiTietHoaDons).HasForeignKey(x => x.MaHoaDon);
+        b.Entity<ChiTietHoaDon>().HasOne(x => x.MovieObj).WithMany().HasForeignKey(x => x.MaMovie).OnDelete(DeleteBehavior.Restrict);
+        b.Entity<ShippingDetail>().HasOne(x => x.HoaDonObj).WithOne().HasForeignKey<ShippingDetail>(x => x.MaHoaDon).OnDelete(DeleteBehavior.Cascade);
     }
 }

@@ -1,0 +1,20 @@
+@model HoaDon
+@{ ViewData["Title"] = "Giỏ hàng"; }
+<section class="container section"><div class="page-title"><span class="eyebrow">YOUR MOVIE BAG</span><h1>Giỏ hàng</h1><p>Kiểm tra danh sách phim và tổng tiền trước khi thanh toán.</p></div>
+@if (Model.ChiTietHoaDons.Count == 0)
+{
+<div class="empty"><i class="bi bi-bag display-5"></i><h3>Giỏ hàng đang trống</h3><a asp-action="Index" class="btn btn-dark">Tiếp tục chọn phim</a></div>
+}
+else
+{
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Phim</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr></thead><tbody>
+@foreach (var line in Model.ChiTietHoaDons)
+{
+<tr><td><div class="cart-product"><img src="@line.MovieObj.PicturePath" alt="" /><b>@line.MovieObj.Title</b></div></td><td>@line.MovieObj.Price.ToString("N0") ₫</td>
+<td><form asp-action="UpdateCart" method="post" class="d-flex gap-2"><input type="hidden" name="maMovie" value="@line.MaMovie" /><input type="number" name="soLuong" min="0" max="99" value="@line.SoLuong" class="form-control form-control-sm" style="width:75px" /><button class="btn btn-outline-secondary btn-sm">Cập nhật</button></form></td>
+<td><b>@((line.SoLuong * line.MovieObj.Price).ToString("N0")) ₫</b></td><td><form asp-action="RemoveFromCart" method="post"><input type="hidden" name="maMovies" value="@line.MaMovie" /><button class="btn btn-link text-danger">Xóa</button></form></td></tr>
+}
+</tbody><tfoot><tr><td colspan="3" class="text-end fw-bold">Tổng tiền</td><td class="fw-bold text-success">@Model.TongTien.ToString("N0") ₫</td><td></td></tr></tfoot></table></div>
+<div class="d-flex justify-content-between flex-wrap gap-2"><a asp-action="Index" class="btn btn-outline-secondary">Tiếp tục chọn phim</a><a asp-action="Checkout" class="btn btn-dark">Checkout ngay <i class="bi bi-arrow-right ms-2"></i></a></div>
+}
+</section>

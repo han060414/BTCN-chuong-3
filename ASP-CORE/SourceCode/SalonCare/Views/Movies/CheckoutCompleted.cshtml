@@ -1,0 +1,5 @@
+@model HoaDon
+@{ ViewData["Title"] = "Đặt hàng thành công"; }
+<section class="container section"><div class="success"><div class="success-icon"><i class="bi bi-check-lg"></i></div><span class="eyebrow">ORDER RECEIVED</span><h1>Cảm ơn bạn đã đặt hàng!</h1><p>Đơn hàng của bạn đã được lưu vào hệ thống.</p>
+<div class="order-box"><div><small>Mã hóa đơn</small><b>#@Model.MaHoaDon</b></div><div><small>Ngày lập</small><b>@Model.NgayLap.ToString("dd/MM/yyyy HH:mm")</b></div><div><small>Tổng tiền</small><b>@Model.TongTien.ToString("N0") ₫</b></div></div>
+<a asp-action="Index" class="btn btn-dark mt-3">Tiếp tục chọn phim</a></div></section>

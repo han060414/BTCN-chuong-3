@@ -1,0 +1,13 @@
+@model Movie
+@{ ViewData["Title"] = "Chỉnh sửa phim"; }
+<section class="container section"><div class="form-card"><span class="eyebrow">MOVIE MANAGEMENT</span><h1>Chỉnh sửa phim</h1><form asp-action="Edit" asp-route-id="@Model.ID" method="post" enctype="multipart/form-data">
+<input type="hidden" asp-for="ID" /><input type="hidden" asp-for="PicturePath" />
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Summary" class="form-label"></label><textarea asp-for="Summary" class="form-control" rows="4"></textarea><span asp-validation-for="Summary" class="text-danger"></span></div>
+<div class="row"><div class="col-md-6 mb-3"><label asp-for="ReleaseDate" class="form-label"></label><input asp-for="ReleaseDate" type="date" class="form-control" /><span asp-validation-for="ReleaseDate" class="text-danger"></span></div>
+<div class="col-md-6 mb-3"><label asp-for="Genre" class="form-label"></label><select asp-for="Genre" asp-items="ViewBag.Genre" class="form-select"><option value="">-- Chọn thể loại --</option></select><span asp-validation-for="Genre" class="text-danger"></span></div>
+<div class="col-md-6 mb-3"><label asp-for="Price" class="form-label"></label><input asp-for="Price" type="number" min="5000" step="1000" class="form-control" /><span asp-validation-for="Price" class="text-danger"></span></div>
+<div class="col-md-6 mb-3"><label asp-for="Rated" class="form-label"></label><input asp-for="Rated" type="number" min="1" max="5" step="0.1" class="form-control" /><span asp-validation-for="Rated" class="text-danger"></span></div></div>
+<div class="mb-4"><label asp-for="PictureUpload" class="form-label"></label><input asp-for="PictureUpload" type="file" accept=".jpg,.jpeg,.png,.gif,.webp" class="form-control" /><small class="text-secondary">Để trống nếu muốn giữ ảnh hiện tại.</small></div>
+<button class="btn btn-dark">Lưu thay đổi</button> <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a></form></div></section>

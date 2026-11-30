@@ -1,3 +1,0 @@
-@model Product
-@{ ViewData["Title"] = "Xóa sản phẩm"; }
-<section class="container section"><div class="form-card"><h1>Xóa sản phẩm?</h1><p>Bạn có chắc muốn xóa <b>@Model.Name</b>?</p><form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" /><button class="btn btn-danger">Xác nhận xóa</button> <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></form></div></section>

@@ -1,14 +1,19 @@
 using System.Text.Json;
-namespace SalonCare.Extensions;
-
+using System.Text.Json.Serialization;
+namespace MovieStore.Extension;
 public static class SessionExtensions
 {
-    private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
-    public static void SetObject<T>(this ISession session, string key, T value) =>
-        session.SetString(key, JsonSerializer.Serialize(value, Options));
-    public static T? GetObject<T>(this ISession session, string key)
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        ReferenceHandler = ReferenceHandler.IgnoreCycles,
+        PropertyNameCaseInsensitive = true
+    };
+    public static void Set<T>(this ISession session, string key, T value) =>
+        session.SetString(key, JsonSerializer.Serialize(value, JsonOptions));
+    public static T Get<T>(this ISession session, string key) where T : new()
     {
         var value = session.GetString(key);
-        return value is null ? default : JsonSerializer.Deserialize<T>(value, Options);
+        if (string.IsNullOrEmpty(value)) return new T();
+        return JsonSerializer.Deserialize<T>(value, JsonOptions) ?? new T();
     }
 }

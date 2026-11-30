@@ -1,3 +1,0 @@
-@model Category
-@{ ViewData["Title"] = "Sửa thể loại"; }
-<section class="container section"><div class="form-card"><h1>Chỉnh sửa thể loại</h1><form asp-action="Edit" asp-route-id="@Model.Id" method="post"><input type="hidden" asp-for="Id" /><partial name="_Form" model="Model" /><button class="btn btn-dark">Lưu</button> <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a></form></div></section>
