@@ -11,6 +11,6 @@ Thư mục `images/` lưu ảnh minh chứng thật do sinh viên tự chụp kh
 - Giỏ hàng thể hiện số lượng, đơn giá, thành tiền và tổng tiền.
 - Biểu mẫu Checkout và trang hoàn tất đơn hàng.
 - GitHub có thư mục ASP-CORE và README.
-- Website Somee và URL nếu triển khai thành công.
+- Website Somee: http://han-moviestore.somee.com (đã triển khai và kiểm tra truy cập thành công).\n- File Manager Somee thể hiện các tệp ứng dụng đã được tải lên đúng thư mục gốc.
 
 Mỗi ảnh phải có chú thích, không dùng ảnh trong tài liệu hướng dẫn hoặc ảnh của người khác thay cho kết quả thực tế.
