@@ -20,17 +20,18 @@ MovieStore là website cửa hàng trực tuyến giới thiệu và bán phim, 
 ```text
 ASP-CORE/
 ├── README.md
-├── SourceCode/SalonCare/     # Tên thư mục vật lý cũ; mã nguồn/assembly đã đổi thành MovieStore
-│   ├── Controllers/
-│   ├── Data/
-│   ├── Extension/ Extensions/
-│   ├── Models/
-│   ├── Validation/
-│   ├── Views/
-│   ├── Migrations/           # Sinh sau khi chạy lệnh EF Core
-│   ├── wwwroot/
-│   ├── MovieStore.csproj
-│   └── Program.cs
+├── SourceCode/
+│   └── MovieStore/
+│       ├── Controllers/
+│       ├── Data/
+│       ├── Extension/ Extensions/
+│       ├── Models/
+│       ├── Validation/
+│       ├── Views/
+│       ├── Migrations/       # Sinh sau khi chạy lệnh EF Core
+│       ├── wwwroot/
+│       ├── MovieStore.csproj
+│       └── Program.cs
 └── Report/
     ├── BaiTap_CaNhan_ASP_CORE_LMS.docx
     └── images/
@@ -53,14 +54,14 @@ Server=(localdb)\MSSQLLocalDB;Database=MovieStoreDb;Trusted_Connection=True;Mult
 ```
 
 ### SQL Server trên Somee
-Tạo database trên Somee theo các bước trong tài liệu đề. Không commit connection string có mật khẩu. Trong PowerShell ở thư mục dự án:
+Tạo database trên Somee theo các bước trong tài liệu đề. Không commit connection string có mật khẩu. Trong PowerShell tại thư mục dự án:
 ```powershell
 $env:ConnectionStrings__DefaultConnection = "workstation id=YOUR_DB.mssql.somee.com;packet size=4096;user id=YOUR_LOGIN;pwd=YOUR_PASSWORD;data source=YOUR_DB.mssql.somee.com;persist security info=False;initial catalog=YOUR_DB;TrustServerCertificate=True"
 ```
 Thay YOUR_* bằng thông tin DB cá nhân. Không đưa giá trị thật lên GitHub.
 
 ## 7. Khôi phục package, tạo CSDL và chạy
-Mở Terminal tại `ASP-CORE/SourceCode/SalonCare`:
+Mở Terminal tại `ASP-CORE/SourceCode/MovieStore`:
 ```powershell
 dotnet restore
 dotnet tool install --global dotnet-ef --version 10.0.*
