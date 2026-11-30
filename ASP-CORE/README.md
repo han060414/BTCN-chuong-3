@@ -87,3 +87,17 @@ Kiểm tra đăng ký/đăng nhập; thêm/xem/sửa/xóa phim và thể loại;
 
 ## 11. An toàn
 Không commit mật khẩu SQL Server, Gmail App Password hoặc dữ liệu cá nhân/thanh toán thật. Dùng biến môi trường hoặc secrets. Không đưa bin, obj, publish hoặc file tạm lên repository.
+
+## 12. Triển khai trực tuyến
+
+MovieStore đã được triển khai và kiểm tra trên nền tảng Somee.
+
+- **Website:** http://han-moviestore.somee.com
+- **Hosting:** Somee (IIS)
+- **Ứng dụng:** ASP.NET Core MVC, .NET 10
+- **Cơ sở dữ liệu:** SQL Server trên Somee
+- **Môi trường triển khai:** Production
+
+Sau khi publish ở cấu hình Release và tải nội dung thư mục publish lên thư mục gốc của website, hệ thống đã truy cập được qua tên miền trên. Các trang và danh sách phim cùng hình ảnh poster đã được kiểm tra hiển thị.
+
+**Lưu ý bảo mật:** Không đưa `appsettings.Production.json`, mật khẩu SQL Server, thông tin FTP hoặc thông tin đăng nhập email lên GitHub. File cấu hình Production chỉ được lưu trên môi trường triển khai; sử dụng `appsettings.example.json` làm mẫu cấu hình.
